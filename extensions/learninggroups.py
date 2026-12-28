@@ -291,7 +291,11 @@ class LearningGroups(commands.Cog):
         msg = "**Lerngruppen**\n\n"
         course_msg = ""
         sorted_channels = sorted(self.channels.values(), key=lambda channel: f"{channel['course']}-{channel['name']}")
-        open_channels = [channel for channel in sorted_channels if channel["state"] in [GroupState.OPEN] or channel["is_listed"]]
+        open_channels = [
+            channel
+            for channel in sorted_channels
+            if channel["state"] is GroupState.OPEN or (channel["state"] is GroupState.PRIVATE and channel["is_listed"])
+        ]
         courseheader = None
         no_headers = []
         for lg_channel in open_channels:

@@ -13,7 +13,7 @@ dependencies = [
     "defusedxml==0.7.1",
     "discord.py==2.7.1",
     "peewee==4.5.3",
-    "python-dotenv==1.2.4",
+    "python-dotenv==1.2.5",
 ]
 
 [tool.uv]
